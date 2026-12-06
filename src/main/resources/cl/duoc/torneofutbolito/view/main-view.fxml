@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.torneofutbolito.controller.MainController"
+            styleClass="root-pane">
+    <top>
+        <VBox spacing="10" styleClass="header-box">
+            <padding><Insets top="18" right="24" bottom="18" left="24"/></padding>
+            <Label text="BARRIO CUP 6v6 — GESTIÓN DE EQUIPOS" styleClass="titulo-principal"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Button text="+ Nuevo Equipo" onAction="#handleNuevo" styleClass="btn-primario"/>
+                <Button text="Editar Seleccionado" onAction="#handleEditar" styleClass="btn-secundario"/>
+                <Button text="Eliminar" onAction="#handleEliminar" styleClass="btn-peligro"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Actualizar Tabla" onAction="#cargarDatos" styleClass="btn-neutro"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="15" right="24" bottom="15" left="24"/></padding>
+            <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="85"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colNombre" text="Nombre Equipo" prefWidth="160"/>
+                    <TableColumn fx:id="colDelegado" text="Delegado" prefWidth="170"/>
+                    <TableColumn fx:id="colJugadores" text="Jugadores" prefWidth="85"/>
+                    <TableColumn fx:id="colPartidos" text="Partidos" prefWidth="75"/>
+                    <TableColumn fx:id="colDifGol" text="Dif. Gol" prefWidth="75"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="125"/>
+                    <TableColumn fx:id="colTotal" text="Total a Pagar" prefWidth="115"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer-box" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="24" bottom="12" left="24"/></padding>
+            <Label fx:id="lblResumen" text="Seleccione un equipo para ver el detalle de cuota por jugador." styleClass="texto-resumen"/>
+        </HBox>
+    </bottom>
+</BorderPane>
