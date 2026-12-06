@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.torneofutbolito.controller.FormularioController"
+      spacing="14" prefWidth="480" styleClass="form-pane">
+    <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+
+    <Label fx:id="lblTituloForm" text="Registrar Inscripción de Equipo" styleClass="titulo-form"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="38"/>
+            <ColumnConstraints percentWidth="62"/>
+        </columnConstraints>
+
+        <Label text="Tipo de Equipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" prefWidth="280" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Código (FC-000):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: FC-001" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre del Equipo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombreEquipo" promptText="Ej: Los Galácticos" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Jugadores (9 a 11):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtJugadores" promptText="10" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Partidos (0 a 10):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPartidos" promptText="0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Diferencia Gol (-50 a 100):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDifGol" promptText="0" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Estado Torneo:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="280" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Datos del Delegado" styleClass="subtitulo-form"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="38"/>
+            <ColumnConstraints percentWidth="62"/>
+        </columnConstraints>
+
+        <Label text="RUT (12345678-9):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRutDelegado" promptText="18456789-2" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre Completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombreDelegado" promptText="Juan Pérez" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefonoDelegado" promptText="987654321" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Datos Específicos según Tipo" styleClass="subtitulo-form"/>
+
+    <VBox fx:id="boxEquipoNuevo" spacing="10">
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="38"/>
+                <ColumnConstraints percentWidth="62"/>
+            </columnConstraints>
+            <Label text="Barrio de Origen:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtBarrio" promptText="Ej: Villa Sur" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nivel Inicial:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbNivel" prefWidth="280" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <VBox fx:id="boxEquipoHistorico" spacing="10" visible="false" managed="false">
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="38"/>
+                <ColumnConstraints percentWidth="62"/>
+            </columnConstraints>
+            <Label text="Torneos Previos (1-20):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTorneosPrevios" promptText="2" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Mejor Puesto:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbMejorPuesto" prefWidth="280" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#handleCancelar" styleClass="btn-neutro"/>
+        <Button text="Guardar" onAction="#handleGuardar" styleClass="btn-primario"/>
+    </HBox>
+</VBox>
