@@ -2,7 +2,6 @@ package cl.duoc.torneofutbolito.model;
 
 public abstract class Equipo implements ILiquidable {
 
-
     protected String codigo;
     protected String nombreEquipo;
     protected int cantidadJugadores;
@@ -30,11 +29,19 @@ public abstract class Equipo implements ILiquidable {
         return calcularMontoFinal() / cantidadJugadores;
     }
 
+    public double calcularCuotaPorJugador(double descuentoExtra) {
+        if (descuentoExtra < 0) {
+            throw new IllegalArgumentException("El descuento extra no puede ser negativo.");
+        }
+        double montoConDescuento = Math.max(0, calcularMontoFinal() - descuentoExtra);
+        return montoConDescuento / cantidadJugadores;
+    }
+
     @Override
     public String generarResumenLiquidacion() {
-        return String.format("%s (%s) | Total: $%,.0f | Cuota por jugador (%d): $%,.0f",
+        return String.format("%s (%s) | Total: $%,.0f | Cuota (%d jug.): $%,.0f | Con bono (-$3.000): $%,.0f",
                 nombreEquipo, getTipoEquipo(), calcularMontoFinal(),
-                cantidadJugadores, calcularCuotaPorJugador());
+                cantidadJugadores, calcularCuotaPorJugador(), calcularCuotaPorJugador(3000.0));
     }
 
     // Getters y Setters con validaciones de negocio

@@ -9,7 +9,7 @@ import java.util.List;
 
 public class EquipoDAOImpl implements EquipoDAO {
 
-    private void guardarOActualizarDelegado(Connection conn, Delegado delegado) throws SQLException {
+    private void guardarOActualizarDelegado(Connection conn, Delegado delegado) throws SQLException, PersistenciaException {
         String sql = "INSERT INTO delegado (rut, nombre_completo, telefono) VALUES (?, ?, ?) " +
                 "ON DUPLICATE KEY UPDATE nombre_completo = VALUES(nombre_completo), telefono = VALUES(telefono)";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -52,10 +52,13 @@ public class EquipoDAOImpl implements EquipoDAO {
                         ps.setString(11, h.getMejorPuesto());
                     }
                     ps.setString(12, equipo.getDelegado().getRut());
-                    ps.executeUpdate();
+
+                    if (ps.executeUpdate() == 0) {
+                        throw new PersistenciaException("No se pudo insertar el equipo en la base de datos.");
+                    }
                 }
                 conn.commit();
-            } catch (SQLException e) {
+            } catch (SQLException | PersistenciaException e) {
                 conn.rollback();
                 throw e;
             }
@@ -95,10 +98,13 @@ public class EquipoDAOImpl implements EquipoDAO {
                     }
                     ps.setString(10, equipo.getDelegado().getRut());
                     ps.setString(11, equipo.getCodigo());
-                    ps.executeUpdate();
+
+                    if (ps.executeUpdate() == 0) {
+                        throw new PersistenciaException("No se encontró el equipo con código " + equipo.getCodigo() + " para actualizar.");
+                    }
                 }
                 conn.commit();
-            } catch (SQLException e) {
+            } catch (SQLException | PersistenciaException e) {
                 conn.rollback();
                 throw e;
             }
@@ -113,7 +119,9 @@ public class EquipoDAOImpl implements EquipoDAO {
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, codigo);
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se encontró el equipo con código " + codigo + " para eliminar.");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al eliminar el equipo: " + e.getMessage(), e);
         }

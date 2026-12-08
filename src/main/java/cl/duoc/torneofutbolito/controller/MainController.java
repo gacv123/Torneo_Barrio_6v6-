@@ -70,10 +70,17 @@ public class MainController {
     public void cargarDatos() {
         try {
             listaObservable.setAll(repository.obtenerTodos());
+            tablaEquipos.setPlaceholder(new Label("No hay equipos inscritos en el torneo."));
+            lblResumen.setStyle("");
+            lblResumen.setText("Seleccione un equipo para ver el detalle de cuota por jugador.");
         } catch (PersistenciaException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", e.getMessage());
+            listaObservable.clear();
+            tablaEquipos.setPlaceholder(new Label("No se puede encontrar la base de datos. Verifique que MySQL esté activo."));
+            lblResumen.setStyle("-fx-text-fill: #c1121f; -fx-font-weight: bold;");
+            lblResumen.setText("Aviso: No se puede encontrar la base de datos.");
         }
     }
+
 
     @FXML
     private void handleNuevo() {
