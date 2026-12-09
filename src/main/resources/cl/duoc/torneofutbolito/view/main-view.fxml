@@ -24,6 +24,10 @@
     <center>
         <VBox spacing="10">
             <padding><Insets top="15" right="24" bottom="15" left="24"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar equipo:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Filtrar por código, nombre o delegado..." HBox.hgrow="ALWAYS"/>
+            </HBox>
             <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colCodigo" text="Código" prefWidth="85"/>

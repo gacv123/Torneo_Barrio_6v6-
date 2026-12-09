@@ -9,6 +9,8 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -32,6 +34,7 @@ public class MainController {
     @FXML private TableColumn<Equipo, String> colEstado;
     @FXML private TableColumn<Equipo, String> colTotal;
     @FXML private Label lblResumen;
+    @FXML private TextField txtBuscar;
 
     private final EquipoRepository repository = new EquipoRepository(new EquipoDAOImpl());
     private final ObservableList<Equipo> listaObservable = FXCollections.observableArrayList();
@@ -39,7 +42,25 @@ public class MainController {
     @FXML
     public void initialize() {
         configurarColumnas();
-        tablaEquipos.setItems(listaObservable);
+        FilteredList<Equipo> listaFiltrada = new FilteredList<>(listaObservable, p -> true);
+
+        txtBuscar.textProperty().addListener((obs, valorAnterior, textoNuevo) -> {
+            String filtro = (textoNuevo == null) ? "" : textoNuevo.trim().toLowerCase();
+            listaFiltrada.setPredicate(equipo -> {
+                if (filtro.isEmpty()) {
+                    return true;
+                }
+                return equipo.getCodigo().toLowerCase().contains(filtro)
+                        || equipo.getNombreEquipo().toLowerCase().contains(filtro)
+                        || equipo.getDelegado().getNombreCompleto().toLowerCase().contains(filtro)
+                        || equipo.getDelegado().getRut().toLowerCase().contains(filtro);
+            });
+        });
+
+        SortedList<Equipo> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tablaEquipos.comparatorProperty());
+        tablaEquipos.setItems(listaOrdenada);
+
 
         tablaEquipos.getSelectionModel().selectedItemProperty().addListener((obs, ant, sel) -> {
             if (sel != null) {
